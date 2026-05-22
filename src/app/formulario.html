@@ -1,0 +1,80 @@
+<div class="container">
+  <h1>Instituto Tecnológico del Pacífico</h1>
+  <h2>Sistema de Evaluación de Créditos Académicos</h2>
+
+  <form [formGroup]="form" (ngSubmit)="evaluar()">
+    <div class="form-group">
+      <label>Código del Estudiante</label>
+      <input type="text" formControlName="codigo">
+    </div>
+
+    <div class="form-group">
+      <label>Apellido</label>
+      <input type="text" formControlName="apellido">
+    </div>
+
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" formControlName="nombre">
+    </div>
+
+    <div class="form-group">
+      <label>Carrera Profesional</label>
+      <select formControlName="carrera">
+        <option value="">Seleccione una carrera</option>
+        <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Promedio Final Anterior</label>
+      <input type="number" formControlName="promedio" step="0.01" min="0" max="20">
+    </div>
+
+    <div class="form-group">
+      <label>Cursos Desaprobados</label>
+      <input type="number" formControlName="cursosDesaprobados" min="0">
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de Matrícula</label>
+      <select formControlName="tipoMatricula">
+        <option value="">Seleccione...</option>
+        <option value="1">1 - Regular</option>
+        <option value="2">2 - Becado</option>
+        <option value="3">3 - Traslado Externo</option>
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button type="submit" [disabled]="form.invalid">Evaluar</button>
+      <button type="button" (click)="limpiar()" class="btn-clear">Limpiar</button>
+    </div>
+  </form>
+
+  <div *ngIf="resultado" class="resultado">
+    <h3>Resultado de Evaluación</h3>
+    
+    <p><strong>Estudiante:</strong> {{ resultado.datosEstudiante.nombre }} {{ resultado.datosEstudiante.apellido }}</p>
+    <p><strong>Código:</strong> {{ resultado.datosEstudiante.codigo }}</p>
+    <p><strong>Carrera:</strong> {{ resultado.datosEstudiante.carrera }}</p>
+    <p><strong>Promedio:</strong> {{ resultado.datosEstudiante.promedio }}</p>
+    <p><strong>Cursos Desaprobados:</strong> {{ resultado.datosEstudiante.cursosDesaprobados }}</p>
+    
+    <p><strong>Estado:</strong> <span class="estado">{{ resultado.estado }}</span></p>
+
+    <div *ngIf="resultado.beneficios.length > 0">
+      <strong>Beneficios:</strong>
+      <ul>
+        <li *ngFor="let b of resultado.beneficios">{{ b }}</li>
+      </ul>
+    </div>
+
+    <div *ngIf="resultado.mensajesEspeciales.length > 0" class="alerta">
+      <strong>⚠️ Advertencias:</strong>
+      <ul>
+        <li *ngFor="let m of resultado.mensajesEspeciales">{{ m }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
